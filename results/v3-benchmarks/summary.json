@@ -1,0 +1,62 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "z3_solver": "5.4.1.0",
+    "python_sat": "1.9.dev22",
+    "lean_kernel": "4.35.0"
+  },
+  "experiment_1_normal_form_and_co2_abduction": {
+    "idempotent_disjunction_elementary_size": 4,
+    "co2_yes_v2_flat": {
+      "best_cost": 3.0,
+      "abstained": true,
+      "delta": 0.0,
+      "runtime_ms": 7985.09
+    },
+    "co2_yes_v3_mdl": {
+      "best_cost": 4.0,
+      "abstained": false,
+      "delta": 0.7143,
+      "runtime_ms": 9544.51,
+      "axiom_ids": ["yes-2", "YA6", "YA7", "YA5", "YA4", "YA3", "YAF", "yes-1"],
+      "badge": "SUFFICIENT (kernel-checked)"
+    },
+    "co2_no_v2_flat": {
+      "best_cost": 2.7,
+      "abstained": true,
+      "delta": 0.0,
+      "runtime_ms": 3811.382
+    },
+    "co2_no_v3_mdl": {
+      "best_cost": 3.05,
+      "abstained": false,
+      "delta": 0.8333,
+      "runtime_ms": 5482.915,
+      "axiom_ids": ["NA1", "NA2", "NA5", "NA6", "NA4", "no-4"],
+      "badge": "SUFFICIENT (kernel-checked)"
+    }
+  },
+  "experiment_3_coherence_summary": {
+    "reductio_unordered_kappa": 0.75,
+    "reductio_ordered_kappa": 1.0,
+    "revision_unordered_kappa": 0.6667,
+    "revision_ordered_kappa": 1.0,
+    "converse_belnap_valuation": {
+      "BalancedBudget": "B",
+      "CutTaxes": "B",
+      "ExpandSubsidies": "B",
+      "ProtectGlaciers": "T"
+    }
+  },
+  "experiment_4_common_ground_regimes": {
+    "co2_regime": "III_EMPIRICAL_DISPUTE_UNDER_SHARED_VALUES",
+    "co2_shared_value_roots": ["(∀l (Fair(l) ∨ ¬Worthy(l)))"],
+    "co2_shared_empirical_roots": ["RaisesFuelPrice(law)"],
+    "clean_grid_regime": "II_OVERLAPPING_INCOMPLETELY_THEORIZED_AGREEMENT"
+  },
+  "experiment_6_lean4_epistemic_modal_proofs": {
+    "ran": true,
+    "exit_code": 0,
+    "axioms_used": []
+  }
+}

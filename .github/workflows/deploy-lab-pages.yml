@@ -1,0 +1,50 @@
+name: deploy-lab-pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/commonground/**"
+      - "experimental-lab/**"
+      - ".github/workflows/deploy-lab-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LEAN_VERSION: 4.35.0
+      LEAN_ZIP_SHA256: c8531faaa4a93d5a4dae0c742cbc1bd42a2993594d02f93a9d629ebf299fb2c8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r engine/requirements.txt
+      - name: Install Lean 4.35.0 for pre-certified proof snapshots
+        run: |
+          curl -sSfL -o lean.zip "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.zip"
+          echo "${LEAN_ZIP_SHA256}  lean.zip" | sha256sum -c -
+          unzip -q lean.zip -d "$RUNNER_TEMP"
+          echo "LEAN_BIN=$RUNNER_TEMP/lean-${LEAN_VERSION}-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Build static Common Ground Lab bundle with Lean 4.35.0 certificates
+        run: python experimental-lab/build_static_site.py --out experimental-lab/dist-pages
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: experimental-lab/dist-pages
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

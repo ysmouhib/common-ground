@@ -1,0 +1,97 @@
+{
+  "schema": "common-ground-community-benchmark-v1",
+  "title": "Adversarial Boundary Case — Gradable Thresholds (Sorites) vs. Continuous PSL",
+  "contributor": "@common-ground-seed",
+  "category": "engine_failure_case",
+  "notes": "Documents an explicit representational boundary of binary first-order logic (`engine_failure_case`) alongside how Probabilistic Soft Logic (PSL) handles it. In binary FOL, endorsing '10 Rappen is affordable', 'If 10 is affordable then 11 is affordable', and 'If 11 is affordable then 12 is affordable' forces Affordable(step12) by crisp transitivity—colliding with ¬Affordable(step12) (κ < 1, Belnap 'B'). In contrast, the attached PSL continuous credence network assigns soft Lukasiewicz weights to incremental tolerance steps, absorbing gradable drift smoothly (continuous coherence > 0.85) without logical explosion.",
+  "submitted_at": "2026-11-26T07:30:00Z",
+  "payload": {
+    "config": {
+      "lam": 0.25,
+      "mu_derived": 0.40,
+      "charge_mode": "linear",
+      "sharing_discount": 0.60,
+      "use_lean": false
+    },
+    "ontological_bridges": [],
+    "scopes": [
+      { "id": "root", "kind": "root", "parent": null, "head_fol": null }
+    ],
+    "utterances": [
+      {
+        "id": "s1",
+        "actor": "commuter",
+        "order": 1,
+        "text": "A tiny 4-Rappen levy is clearly affordable for rural drivers.",
+        "fol_text": "Affordable(levy4)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s2",
+        "actor": "commuter",
+        "order": 2,
+        "text": "Adding just 4 Rappen to an affordable levy keeps it affordable (4 → 8).",
+        "fol_text": "Affordable(levy4) → Affordable(levy8)",
+        "attitude": "endorse",
+        "epistemic_type": "rule",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s3",
+        "actor": "commuter",
+        "order": 3,
+        "text": "Adding another 4 Rappen also seems negligible (8 → 12).",
+        "fol_text": "Affordable(levy8) → Affordable(levy12)",
+        "attitude": "endorse",
+        "epistemic_type": "rule",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s4",
+        "actor": "commuter",
+        "order": 4,
+        "text": "Yet a full 12-Rappen levy is NOT affordable for low-income commuters! (Sorites clash in crisp FOL)",
+        "fol_text": "¬Affordable(levy12)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": true
+      },
+      {
+        "id": "p1",
+        "actor": "policy_designer",
+        "order": 5,
+        "text": "A 4-Rappen starter levy is affordable for rural drivers.",
+        "fol_text": "Affordable(levy4)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": true
+      }
+    ],
+    "links": [],
+    "candidates": [],
+    "psl_model": {
+      "atoms": [
+        { "name": "Affordable_levy4", "prior": 0.95, "weight": 4.0, "latent": false },
+        { "name": "Affordable_levy8", "prior": null, "weight": 1.0, "latent": false },
+        { "name": "Affordable_levy12", "prior": 0.10, "weight": 4.0, "latent": false }
+      ],
+      "rules": [
+        { "body": ["Affordable_levy4"], "target": "Affordable_levy8", "weight": 1.5, "is_attack": false, "label": "Gradable step 4→8 (soft tolerance)" },
+        { "body": ["Affordable_levy8"], "target": "Affordable_levy12", "weight": 1.5, "is_attack": false, "label": "Gradable step 8→12 (soft tolerance)" }
+      ],
+      "evidence": { "Affordable_levy4": 0.95, "Affordable_levy12": 0.05 }
+    }
+  }
+}

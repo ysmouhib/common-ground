@@ -1,6 +1,7 @@
 # Common Ground
 
 [![ci](https://github.com/ysmouhib/common-ground/actions/workflows/ci.yml/badge.svg)](https://github.com/ysmouhib/common-ground/actions/workflows/ci.yml)
+[![community-benchmarks](https://github.com/ysmouhib/common-ground/actions/workflows/community-benchmarks.yml/badge.svg)](https://github.com/ysmouhib/common-ground/actions/workflows/community-benchmarks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![python](https://img.shields.io/badge/python-%3E%3D3.10-blue.svg)](engine/pyproject.toml)
 [![node](https://img.shields.io/badge/node-22-green.svg)](.github/workflows/ci.yml)
@@ -14,11 +15,12 @@ proof checked by the Lean 4 kernel. It certifies **deductions, not truth**. Whet
 a premise is true, and whether a formula says what a sentence meant, stay separate
 questions with separate evidence.
 
-It has two parts:
+It has three parts:
 
 * `engine/`: a Python logic engine (parser, two solvers, Lean certificates,
-  conflict analysis, a benchmark);
-* a web app that walks through one sourced policy debate using the engine's output.
+  conflict analysis, a benchmark, plus `commonground.v3` for Two-Part MDL + MaxSAT root abduction, ordered SDRT/AGM coherence, Belnap 4-valued paraconsistency, 4-tier common ground, and Probabilistic Soft Logic / ABA);
+* `experimental-lab/`: **Common Ground Lab (v3.3)**, a zero-database, local-first & GitHub-Pages-ready open-source web testbed (`python experimental-lab/server.py`) inviting visitors to run, challenge, and contribute their own multi-actor debates and monologues;
+* a full-stack web app (`api/`, `src/`) that walks through one sourced policy debate using the engine's output and reviewer workflow.
 
 ## Quickstart
 
@@ -30,6 +32,16 @@ pip install -r engine/requirements.txt
 cd engine
 python -m commonground analyze examples/plastic_bags.json
 python -m commonground check --premise "∀x (Human(x) → Mortal(x))" --premise "Human(socrates)"     --conclusion "Mortal(socrates)" --lean    # the Lean step needs LEAN_BIN set
+```
+
+### Common Ground Lab (v3.3) & Research Suite Quickstart
+
+Launch the zero-database interactive open-source workbench (or build the standalone zero-server GitHub Pages bundle):
+
+```bash
+python experimental-lab/server.py --host 127.0.0.1 --port 8765   # opens http://127.0.0.1:8765
+python experimental-lab/validate_benchmarks.py --lean            # validates community-benchmarks/*.json
+python experimental-lab/build_static_site.py --out experimental-lab/dist-pages
 ```
 
 Web app: `npm ci`, copy `.env.example` to `.env` and set `DATABASE_URL` (MySQL)
@@ -266,6 +278,26 @@ The default cap is 12000 checks (raised from 4000 on 2026-11-14), which finishes
 both searches — about 20 minutes on this machine.
 hand-worked golden are audited in `AUDIT.md`, never silently substituted.
 
+## Common Ground v3 Research Suite & Open-Source Experimental Lab (`experimental-lab/`)
+
+`engine/commonground/v3/` and [`docs/research_v3/`](docs/research_v3/00_UPDATED_RESEARCH_PLAN.md) extend the engine (without modifying any frozen v1/v2 module) to address actor-attributed root-idea identification, ordered vs. unordered discourse coherence, 4-tier multi-actor common ground, and comparative formal/probabilistic reasoning:
+
+```bash
+# Launch the zero-database interactive experimental website (http://127.0.0.1:8765)
+pip install -r engine/requirements.txt
+python experimental-lab/server.py --host 127.0.0.1 --port 8765
+
+# Validate all community-contributed benchmarks & v3 test suites
+python experimental-lab/validate_benchmarks.py
+cd engine && python -m pytest tests/test_v3_research.py tests/test_v3_lab_api.py -v
+```
+
+* **Two-Part Generative MDL + Weighted MaxSAT (`abduce_v3.py`)**: Resolves the v2 flat-parsimony abstention collapse (`AUDIT-3`, `0 %` derived share) and exponential DFS timeout (`AUDIT-4`, ~20 min) via RC2 MaxSAT + CEGAR counterexample loops, recovering **71.4 %** (`5/7` `yes`) and **83.3 %** (`5/6` `no`) Lean-4.35.0-certified derived claims on `examples/co2-2021/golden.json` in **5.5–9.5 s**.
+* **Ordered Discourse Trajectory & Paraconsistency (`discourse.py`)**: Separates unordered bag-of-sentences consistency ($\kappa_{\text{unord}}$) from ordered SDRT supposition/reductio scopes and AGM belief revision ($\kappa_{\text{ord}}$), paired with Belnap's 4-valued logic ($\mathcal{FOUR} = \{\mathbf{T}, \mathbf{F}, \mathbf{B}, \mathbf{N}\}$) for localized inconsistency without classical explosion, plus 5-way deduction link verification and Hitchcock universalized enthymeme synthesis.
+* **4-Tier Multi-Actor Common Ground (`common_ground_v3.py`)**: Distinguishes Tier 1 surface consensus/clashes (modulo explicit ontological bridges $B_{\text{ont}}$), Tier 2 deductive intersection, Tier 3 joint-abduced shared value vs. empirical roots and Plotkin/Reynolds anti-unified structural schemas, and Tier 4 pragmatic accommodation across four divergence regimes (Regimes I–IV).
+* **Probabilistic Soft Logic & Defeasible ABA (`probabilistic.py`) + Lean 4 Epistemic Proofs (`proofs/v3/EpistemicAbduction.lean`)**: Pure-Python Hinge-Loss MRF continuous credences, Dung/Bondarenko grounded ABA extensions, and axiom-free Lean 4.35.0 Kripke epistemic/abductive soundness theorems.
+* **Invite & Challenge (`experimental-lab/community-benchmarks/`)**: Build your own test in the browser, try **Blind Prediction Challenge Mode**, share `#case=...` permalinks, or submit test cases via [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## The web app
 
 One debate (should a city adopt a well-designed single-use plastic bag policy?)
@@ -334,8 +366,18 @@ engine/commonground/   fol.py parser · verdict.py · smt.py (Z3) · ground.py (
                        formalize.py (language model to formulas) · extract.py (statements with verbatim spans)
                        abduce.py (axiom systems, cost, per-camp report) · load.py · crosscamp.py (common ground,
                        fault lines)
-engine/tests/          345 tests: properties, differential checks between engines, Lean soundness probes,
-                       the model path with scripted clients, the search against brute force, the CO2 golden corpus
+engine/commonground/v3/ discourse.py (5-way links, ordered SDRT/AGM coherence, Belnap FOUR, 7-fallacy detector)
+                       abduce_v3.py (Two-Part Generative MDL + PySAT RC2 MaxSAT) · common_ground_v3.py (4-Tier CG)
+                       probabilistic.py (pure-Python PSL Hinge MRF & goal-directed Horn ABA) · lab_api.py · web_server.py
+experimental-lab/      Common Ground Lab v3.3 open-source workbench, zero-server browser_engine.js, and
+                       community-benchmarks/*.json
+docs/research_v3/      5-part research monograph (plan, literature synthesis, formal theory, Lean 4 vs. PSL/ABA
+                       evaluation, and empirical ablation experiments)
+proofs/v3/             EpistemicAbduction.lean — 8 zero-axiom Lean 4.35.0 modal/epistemic/paraconsistent theorems
+results/v3-benchmarks/ Reproducible 11-scenario multi-paradigm & ontological-bridge ablation outputs
+engine/tests/          365 tests: properties, differential checks between engines, Lean soundness probes,
+                       the model path with scripted clients, the search against brute force, the CO2 golden corpus,
+                       and v3 Hypothesis/research/API verification suites
 engine/examples/       two debates as formulas
 examples/co2-2021/     golden corpus: the Swiss CO2-law vote of 13 June 2021, statements and hand-worked target
 results/               benchmark output (FOLIO, model runs, abduction, CO2 holdout) and the annotation audit

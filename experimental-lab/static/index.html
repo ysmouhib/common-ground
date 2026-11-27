@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Common Ground Lab v3.3 — Open-Source Epistemic &amp; Root-Idea Workbench</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">Skip to main workspace</a>
+
+  <!-- Top Integrity Ribbon -->
+  <div class="top-ribbon">
+    <div class="container ribbon-inner">
+      <div class="ribbon-left">
+        <span class="mono-tag">COMMON GROUND LAB · v3.3 OPEN TESTBED</span>
+        <span class="ribbon-sep">·</span>
+        <span>MIT Open Source · Certifies Deductions, Not Truth</span>
+      </div>
+      <div class="ribbon-right" id="runtime-status-pill">
+        <span class="status-dot"></span>
+        <span id="runtime-status-text">Connecting to local verification engine…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Primary Navigation -->
+  <header class="site-header">
+    <div class="container header-main">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">CG</div>
+        <div>
+          <h1 class="brand-title">Common Ground <span class="brand-subbadge">Lab v3.3</span></h1>
+          <p class="brand-subtitle">Actor-attributed root-idea abduction, ordered coherence, 4-tier common ground &amp; Lean 4 / PSL / ABA lab</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline" id="btn-new-blank" title="Start a fresh monologue or multi-actor debate">
+          + New Blank Test
+        </button>
+        <label class="btn btn-outline file-btn" for="input-import-json" title="Load a saved .json test case">
+          Import JSON
+          <input type="file" id="input-import-json" accept=".json,application/json" hidden />
+        </label>
+        <button type="button" class="btn btn-primary" id="btn-run-header">
+          ▶ Run Analysis
+        </button>
+      </div>
+    </div>
+
+    <nav class="container main-tabs" aria-label="Laboratory views">
+      <button type="button" class="tab-btn active" data-tab="studio" id="tab-btn-studio">
+        1. Test Studio <span class="tab-pill" id="pill-utterance-count">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="roots" id="tab-btn-roots">
+        2. Root Ideas &amp; Graph
+      </button>
+      <button type="button" class="tab-btn" data-tab="coherence" id="tab-btn-coherence">
+        3. Coherence &amp; Links
+      </button>
+      <button type="button" class="tab-btn" data-tab="commonground" id="tab-btn-commonground">
+        4. Common Ground, PSL &amp; ABA
+      </button>
+      <button type="button" class="tab-btn" data-tab="community" id="tab-btn-community">
+        5. Share &amp; Contribute Test
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-workspace" class="container workspace-main">
+    <!-- Curated Preset Strip + Community Benchmarks Strip -->
+    <section class="preset-strip" aria-labelledby="preset-strip-heading">
+      <div class="preset-strip-header">
+        <div>
+          <span class="eyebrow" id="preset-strip-heading">CORE SCIENTIFIC PRESETS &amp; COMMUNITY BENCHMARKS</span>
+          <p class="preset-hint">Select any research scenario or community-contributed test, try <strong>Blind Prediction Challenge Mode</strong>, or build your own debate below.</p>
+        </div>
+      </div>
+      <div class="preset-grid" id="preset-cards-container"></div>
+
+      <div class="community-strip-wrap mt-3" id="community-strip-wrap">
+        <span class="eyebrow">OPEN-SOURCE COMMUNITY BENCHMARKS (<code>community-benchmarks/*.json</code>)</span>
+        <div class="preset-grid mt-2" id="community-cards-container"></div>
+      </div>
+    </section>
+
+    <!-- Blind Prediction Challenge Drawer -->
+    <details class="card challenge-drawer" id="challenge-drawer">
+      <summary class="drawer-summary">
+        <div>
+          <span class="eyebrow">🎯 INTERACTIVE BLIND PREDICTION CHALLENGE</span>
+          <h2 class="card-title-sm">Test Your Intuition Against Certified Formal Solvers &amp; Lean 4</h2>
+        </div>
+        <span class="btn btn-sm btn-outline">Open Challenge Quiz</span>
+      </summary>
+      <div class="drawer-body">
+        <p class="muted-note">
+          Before inspecting the engine's verdict on the currently loaded debate or custom text, lock in your human hypothesis below and see where formal proof and intuition agree—or diverge!
+        </p>
+        <div class="two-col-grid">
+          <div>
+            <label class="field-label" for="pred-regime">1. What Cross-Actor Common Ground Regime Holds Here?</label>
+            <select id="pred-regime" class="select-input">
+              <option value="III">Regime III — Surface Clash, Hidden Shared Normative Value Root</option>
+              <option value="II">Regime II — Surface Consensus, Disjoint / Unshared Value Roots</option>
+              <option value="I">Regime I — Full Alignment (Shared Roots &amp; Conclusions)</option>
+              <option value="IV">Regime IV / Paraconsistent — Deep Root Divergence or Single Actor</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="pred-order">2. Does Sentence Ordering Change Intra-Actor Coherence?</label>
+            <select id="pred-order" class="select-input">
+              <option value="invariant">Order-Invariant (κ_ord = κ_unord)</option>
+              <option value="matters">Order Matters! (Revision or Reductio Resolves Unordered Conflict)</option>
+            </select>
+          </div>
+        </div>
+        <div class="button-row mt-3">
+          <button type="button" class="btn btn-primary" id="btn-run-challenge">
+            🔒 Lock Prediction &amp; Reveal Solver Verdict
+          </button>
+        </div>
+        <div id="challenge-scorecard" class="challenge-scorecard hidden mt-3"></div>
+      </div>
+    </details>
+
+    <!-- Error / Notification Banner -->
+    <div id="global-alert" class="alert-box hidden" role="alert"></div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 1: TEST STUDIO (BUILD & RUN YOUR OWN EXPERIMENT)              -->
+    <!-- ================================================================== -->
+    <section id="view-studio" class="tab-panel">
+      <!-- Smart Offline NL->FOL Importer & Optional BYO-LLM Drawer -->
+      <details class="card assistant-drawer" id="raw-text-drawer">
+        <summary class="drawer-summary">
+          <div>
+            <span class="eyebrow">SMART OFFLINE NL→FOL ALIGNER &amp; OPTIONAL BYO-LLM FORMALIZER</span>
+            <h2 class="card-title-sm">Paste any debate, dialogue, or monologue (`Actor: sentence…`)</h2>
+          </div>
+          <span class="btn btn-sm btn-outline">Open Text Importer</span>
+        </summary>
+        <div class="drawer-body">
+          <p class="muted-note">
+            <strong>Zero-API-key smart alignment:</strong> "Parse Offline" runs 100% locally—aligning negations &amp; lexical antonyms (e.g. <code>fair</code> vs. <code>unfair/unjust</code>, <code>enact</code> vs. <code>reject</code>) onto shared predicates and translating universal rules (<code>All X must Y</code>, <code>If P, then Q</code>). Optional BYO-LLM sends text only to the URL you enter and never stores keys.
+          </p>
+          <label class="field-label" for="raw-dialogue-input">Attributed Sentences (one per line, e.g. <code>Alice: All worthy climate laws must be fair.</code>)</label>
+          <textarea id="raw-dialogue-input" rows="5" class="text-input mono-input" placeholder="Advocate: All worthy climate laws must be fair.&#10;Advocate: The carbon rebate law is fair.&#10;Advocate: Therefore we should enact the law.&#10;Critic: The carbon rebate law is unfair.&#10;Critic: Therefore we must reject the law."></textarea>
+
+          <div class="llm-config-row">
+            <div>
+              <label class="field-label" for="llm-base-url">Optional LLM Base URL</label>
+              <input type="text" id="llm-base-url" class="text-input" placeholder="http://localhost:11434/v1 or https://api.deepseek.com/v1" />
+            </div>
+            <div>
+              <label class="field-label" for="llm-model">Model Name</label>
+              <input type="text" id="llm-model" class="text-input" placeholder="qwen2.5:7b or deepseek-chat" />
+            </div>
+            <div>
+              <label class="field-label" for="llm-api-key">API Key (in-memory only)</label>
+              <input type="password" id="llm-api-key" class="text-input" placeholder="ollama (or Bearer key)" />
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="btn btn-secondary" id="btn-parse-offline">
+              ⚡ Smart Parse Offline (Polarity + Universal Rules, No API Key)
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-draft-llm">
+              ✨ Auto-Draft FOL &amp; Axioms via BYO-LLM
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Logic Symbol Insertion Bar & Grammar Guide -->
+      <div class="card symbol-toolbar-card">
+        <div class="symbol-toolbar-top">
+          <div>
+            <span class="eyebrow">STRICT FIRST-ORDER GRAMMAR HELPER</span>
+            <p class="muted-note">Click any symbol to insert it at your cursor in any formula input. Predicates use <code>PascalCase(x)</code>; constants use <code>camelCase</code>.</p>
+          </div>
+          <div class="symbol-buttons" id="symbol-buttons-bar" aria-label="Insert logical symbol">
+            <button type="button" class="sym-btn" data-sym="∀x ()" title="Universal quantifier">∀x (…)</button>
+            <button type="button" class="sym-btn" data-sym="∃x ()" title="Existential quantifier">∃x (…)</button>
+            <button type="button" class="sym-btn" data-sym="¬" title="Negation">¬</button>
+            <button type="button" class="sym-btn" data-sym=" ∧ " title="Conjunction (AND)">∧</button>
+            <button type="button" class="sym-btn" data-sym=" ∨ " title="Disjunction (OR)">∨</button>
+            <button type="button" class="sym-btn" data-sym=" → " title="Implication">→</button>
+            <button type="button" class="sym-btn" data-sym=" ↔ " title="Biconditional">↔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Utterances Table -->
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <span class="eyebrow">STEP 1 · ACTOR-ATTRIBUTED UTTERANCES (ORDERED SEQUENCE)</span>
+            <h2 class="card-title">Statements, Epistemic Types &amp; Scopes</h2>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-reverse-order" title="Reverse utterance order to test Ordered vs. Unordered sensitivity!">
+              ⇅ Flip Order (Test Order Sensitivity)
+            </button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-add-utterance">
+              + Add Utterance
+            </button>
+          </div>
+        </div>
+        <div id="utterances-list" class="stack-list"></div>
+      </div>
+
+      <!-- Two-Column: Links + Scopes & Bridges -->
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <span class="eyebrow">STEP 2 · DISCOURSE DEDUCTIONS &amp; REVISIONS</span>
+              <h2 class="card-title-sm">Claimed Inference &amp; Self-Revision Links</h2>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-add-link">+ Add Link</button>
+          </div>
+          <p class="muted-note"><code>deduce</code> checks if source premises entail target conclusion; <code>revise</code> retracts an earlier belief in ordered AGM coherence.</p>
+          <div id="links-list" class="stack-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <span class="eyebrow">STEP 3 · ONTOLOGICAL BRIDGES (B_ont) &amp; SCOPES</span>
+              <h2 class="card-title-sm">Shared Lexical Bridges &amp; Reductio Scopes</h2>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-add-bridge">+ Add Bridge</button>
+          </div>
+          <p class="muted-note">Actor-neutral lexical relations (e.g. <code>∀x (Unjust(x) → ¬Fair(x))</code>) prevent cross-actor vocabulary siloing.</p>
+          <div id="bridges-list" class="stack-list"></div>
+          <hr class="divider" />
+          <div class="card-header-flex">
+            <span class="eyebrow">SUBORDINATE SCOPES (OPTIONAL REDUCTIO / SUPPOSE)</span>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-add-scope">+ Add Reductio Scope</button>
+          </div>
+          <div id="scopes-list" class="stack-list"></div>
+        </div>
+      </div>
+
+      <!-- Candidate Unstated Root Axioms -->
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <span class="eyebrow">STEP 4 · CANDIDATE UNSTATED ROOT AXIOMS (ABDUCTIVE POOL K)</span>
+            <h2 class="card-title">Proposed Foundational Principles &amp; Plausibility Priors</h2>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-auto-synthesize" title="Automatically synthesize Hitchcock universalized warrants from enthymematic deduction links">
+              ⚡ Auto-Synthesize Enthymeme Bridges
+            </button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-add-candidate">
+              + Add Candidate Axiom
+            </button>
+          </div>
+        </div>
+        <p class="muted-note">Set Actor to <code>*</code> for universal candidate principles available to all actors (enabling Tier-3 Joint Cross-Actor Common Ground discovery).</p>
+        <div id="candidates-list" class="stack-list"></div>
+      </div>
+
+      <!-- Hyperparameters & Run Bar -->
+      <div class="card run-bar-card">
+        <div class="params-grid">
+          <div>
+            <label class="field-label" for="cfg-lam">Parsimony Weight λ (<span id="lbl-lam">0.25</span>)</label>
+            <input type="range" id="cfg-lam" min="0.05" max="1.00" step="0.05" value="0.25" class="range-input" />
+          </div>
+          <div>
+            <label class="field-label" for="cfg-mu">Derived-Claim MDL Residual μ (<span id="lbl-mu">0.45</span>)</label>
+            <input type="range" id="cfg-mu" min="0.00" max="1.00" step="0.05" value="0.45" class="range-input" />
+          </div>
+          <div>
+            <label class="field-label" for="cfg-mode">Objective Mode</label>
+            <select id="cfg-mode" class="select-input">
+              <option value="linear">v3 Two-Part MDL (Linear 1 − p)</option>
+              <option value="log">v3 Two-Part MDL (Log −ln p)</option>
+              <option value="v2_flat">v2 Flat Baseline (Shows AUDIT-3 Abstention)</option>
+            </select>
+          </div>
+          <div class="lean-toggle-box">
+            <label class="checkbox-label" for="cfg-lean">
+              <input type="checkbox" id="cfg-lean" />
+              <span>Certify Proofs with <strong>Lean 4.35.0 Kernel</strong></span>
+            </label>
+            <span class="tiny-hint" id="lean-hint-text">Adds ~3–8s for live Lean kernel compilation</span>
+          </div>
+        </div>
+        <div class="run-cta-row">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-run-studio">
+            ▶ Run Certified Common Ground v3 Analysis
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 2: ROOT IDEAS, GRAPH & PARETO ROBUSTNESS SWEEP                -->
+    <!-- ================================================================== -->
+    <section id="view-roots" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <span class="eyebrow">VISUAL EPISTEMIC &amp; DEDUCTIVE TOPOLOGY</span>
+            <h2 class="card-title">Actor Root Ideas, Derivations &amp; Cross-Actor Bridges</h2>
+          </div>
+          <div id="run-summary-badges" class="badge-row"></div>
+        </div>
+        <div id="epistemic-svg-wrap" class="svg-container"></div>
+      </div>
+
+      <div id="abduction-actors-container" class="actors-results-grid"></div>
+
+      <!-- Hyperparameter (λ, μ) Pareto Robustness Explorer -->
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <span class="eyebrow">HYPERPARAMETER SENSITIVITY &amp; PHASE TRANSITION EXPLORER</span>
+            <h2 class="card-title-sm">4×4 (λ, μ_derived) MaxSAT Pareto Stability Grid</h2>
+            <p class="muted-note">Verify whether recovered unstated root axioms remain invariant across parsimony settings or depend on a narrow parameter window (notice how <code>μ = 0.00</code> reproduces v2 abstention).</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-pareto">
+            📊 Run 4×4 (λ, μ) Robustness Sweep
+          </button>
+        </div>
+        <div id="pareto-grid-container">
+          <p class="muted-note">Click "Run 4×4 (λ, μ) Robustness Sweep" to compute root-axiom survival rates across 16 hyperparameter cells.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 3: COHERENCE (ORDERED VS. UNORDERED) & DEDUCTION LINKS        -->
+    <!-- ================================================================== -->
+    <section id="view-coherence" class="tab-panel hidden">
+      <div class="card">
+        <span class="eyebrow">ORDERED TRAJECTORY (SDRT + AGM) VS. UNORDERED BAG + BELNAP FOUR</span>
+        <h2 class="card-title">Intra-Actor Coherence &amp; Paraconsistent Status</h2>
+        <div id="coherence-actors-container" class="two-col-grid"></div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">5-WAY DEDUCTION LINK VERIFIER &amp; COUNTERMODEL INSPECTOR</span>
+        <h2 class="card-title">Claimed Inference Validity, Fallacies &amp; Missing Enthymemes</h2>
+        <div id="deduction-links-results" class="stack-list"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 4: 4-TIER COMMON GROUND, INTERACTIVE PSL & DEFEASIBLE ABA     -->
+    <!-- ================================================================== -->
+    <section id="view-commonground" class="tab-panel hidden">
+      <div id="cg-results-container"></div>
+      <div id="paradigm-matrix-container"></div>
+
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <span class="eyebrow">PROBABILISTIC SOFT LOGIC (PSL) &amp; STRUCTURED ABA STUDIO</span>
+            <h2 class="card-title-sm">Continuous Credences, Ceteris Paribus Tensions &amp; Defeasible Extensions</h2>
+            <p class="muted-note">Build a continuous Hinge-Loss MRF factor graph and Dung/Bondarenko ABA framework directly from any custom test, or clamp atom evidence interactively.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-auto-psl">
+            ⚡ Auto-Build PSL &amp; ABA from Current Test
+          </button>
+        </div>
+        <div id="psl-results-container"></div>
+        <div id="aba-results-container" class="mt-3"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 5: SHARE & CONTRIBUTE BENCHMARK (OPEN-SOURCE COMMUNITY)       -->
+    <!-- ================================================================== -->
+    <section id="view-community" class="tab-panel hidden">
+      <div class="card community-hero">
+        <span class="eyebrow">OPEN-SOURCE RESEARCH BENCHMARK INITIATIVE</span>
+        <h2 class="card-title">Invite &amp; Challenge: Contribute Your Own Test Case</h2>
+        <p class="lead-p">
+          Common Ground is MIT-licensed open science. Every real-world debate, philosophical argument, subtle fallacy, or edge case where formal logic and human intuition diverge helps advance the benchmark. Test your own text in the Studio, verify what the engine finds (or misses!), and share or contribute it below.
+        </p>
+
+        <div class="three-col-grid">
+          <div class="subcard">
+            <h3>1. Instant Shareable Permalink</h3>
+            <p class="muted-note">Encodes your entire custom test case into a URL hash—no server storage required.</p>
+            <button type="button" class="btn btn-secondary full-w" id="btn-copy-permalink">Copy Shareable Test Link</button>
+            <input type="text" id="permalink-output" class="text-input mono-input mt-2" readonly placeholder="Click above to generate URL…" />
+          </div>
+
+          <div class="subcard">
+            <h3>2. Export Reproducible Bundle</h3>
+            <p class="muted-note">Download your input payload + certified solver/Lean report as JSON or Markdown.</p>
+            <div class="stack-btns">
+              <button type="button" class="btn btn-outline full-w" id="btn-export-case-json">Download Test Case (.json)</button>
+              <button type="button" class="btn btn-outline full-w" id="btn-export-report-md">Download Full Report (.md)</button>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h3>3. Run &amp; Validate Locally</h3>
+            <p class="muted-note">Clone the open-source repo, launch this workbench, and run the automated benchmark validator:</p>
+            <pre class="code-snippet">git clone https://github.com/ysmouhib/common-ground
+cd common-ground
+pip install -r engine/requirements.txt
+python experimental-lab/server.py
+python experimental-lab/validate_benchmarks.py</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">COMMUNITY BENCHMARK SUBMISSION GENERATOR</span>
+        <h2 class="card-title">Package or Save Your Test for the Public Benchmark Suite</h2>
+        <div class="two-col-grid">
+          <div>
+            <label class="field-label" for="contrib-title">Benchmark Title</label>
+            <input type="text" id="contrib-title" class="text-input" placeholder="e.g., Nuclear Baseload vs. Renewables — Shared Grid Reliability Axiom" />
+
+            <label class="field-label mt-3" for="contrib-author">Your Name / GitHub Handle (Optional)</label>
+            <input type="text" id="contrib-author" class="text-input" placeholder="@yourhandle" />
+
+            <label class="field-label mt-3" for="contrib-category">Phenomenon Tested</label>
+            <select id="contrib-category" class="select-input">
+              <option value="hidden_common_ground">Hidden Deep Common Ground under Surface Clash (Regime III)</option>
+              <option value="overlapping_consensus">Incompletely Theorized / Overlapping Consensus (Regime II)</option>
+              <option value="ordered_coherence">Ordered Discourse (Belief Revision / Reductio Scope)</option>
+              <option value="enthymeme_fallacy">Enthymeme Reconstruction or Subtle Fallacy</option>
+              <option value="paraconsistent">Localized Actor Inconsistency (Belnap FOUR)</option>
+              <option value="engine_failure_case">Adversarial Failure Case (Where the Engine Struggles!)</option>
+            </select>
+
+            <label class="field-label mt-3" for="contrib-notes">Expected Behavior / Research Observation</label>
+            <textarea id="contrib-notes" rows="4" class="text-input" placeholder="Describe what root ideas or fault lines should be recovered, or where FOL/PSL/Lean succeeded or failed…"></textarea>
+
+            <div class="button-row mt-3">
+              <button type="button" class="btn btn-secondary" id="btn-generate-submission">Generate Benchmark Package</button>
+              <button type="button" class="btn btn-outline" id="btn-save-local-bench" title="Save directly into experimental-lab/community-benchmarks/ when running locally">
+                💾 Save to Local Gallery
+              </button>
+              <a id="link-github-issue" class="btn btn-primary hidden" target="_blank" rel="noopener noreferrer" href="https://github.com/ysmouhib/common-ground/issues/new">
+                Open Pre-Filled GitHub Submission ↗
+              </a>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="contrib-preview">Generated <code>community-benchmarks/*.json</code> Payload</label>
+            <textarea id="contrib-preview" rows="14" class="text-input mono-input" readonly placeholder="Click 'Generate Benchmark Package' to preview the formatted open-source benchmark contribution…"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Common Ground Lab (v3.3)</strong> · Open-Source Public Reason &amp; Epistemic Logic Testbed (MIT License)</span>
+      <span>Verified Sufficiency · Explicit Countermodels · Zero Telemetry</span>
+    </div>
+  </footer>
+
+  <script src="./browser_engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

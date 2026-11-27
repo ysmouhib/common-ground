@@ -1,0 +1,48 @@
+name: community-benchmarks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/commonground/v3/**"
+      - "engine/tests/test_v3_*.py"
+      - "experimental-lab/**"
+      - "proofs/v3/**"
+      - ".github/workflows/community-benchmarks.yml"
+  pull_request:
+    paths:
+      - "engine/commonground/v3/**"
+      - "engine/tests/test_v3_*.py"
+      - "experimental-lab/**"
+      - "proofs/v3/**"
+      - ".github/workflows/community-benchmarks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-v3-and-community-benchmarks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LEAN_VERSION: 4.35.0
+      LEAN_ZIP_SHA256: c8531faaa4a93d5a4dae0c742cbc1bd42a2993594d02f93a9d629ebf299fb2c8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r engine/requirements.txt
+      - name: Install Lean 4.35.0 (pinned release, checksum verified)
+        run: |
+          curl -sSfL -o lean.zip "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.zip"
+          echo "${LEAN_ZIP_SHA256}  lean.zip" | sha256sum -c -
+          unzip -q lean.zip -d "$RUNNER_TEMP"
+          echo "LEAN_BIN=$RUNNER_TEMP/lean-${LEAN_VERSION}-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Verify Lean 4.35.0 v3 epistemic proofs
+        run: "$LEAN_BIN" proofs/v3/EpistemicAbduction.lean
+      - name: Run Common Ground v3 property, research & web API unit tests
+        working-directory: engine
+        run: python -m pytest tests/test_v3_properties.py tests/test_v3_research.py tests/test_v3_lab_api.py -v
+      - name: Validate all open-source community benchmarks (with Lean 4.35.0)
+        run: python experimental-lab/validate_benchmarks.py --lean

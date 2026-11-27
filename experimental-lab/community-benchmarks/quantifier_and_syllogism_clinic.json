@@ -1,0 +1,211 @@
+{
+  "schema": "common-ground-community-benchmark-v1",
+  "title": "Quantifier-Shift & Syllogistic Fallacy Clinic — Countermodels vs. Soundness",
+  "contributor": "@common-ground-core",
+  "category": "enthymeme_fallacy",
+  "notes": "Tests v3.3's expanded quantifier and syllogistic fallacy diagnostics alongside shared epistemic norms: catches ∀∃→∃∀ quantifier shift, undistributed middle, and existential conjunction fallacies with explicit 2-element countermodels, while recovering the shared normative root ∀a (EndorsedArgument(a) → TruthPreserving(a)) (Regime III).",
+  "submitted_at": "2026-11-26T18:00:00Z",
+  "payload": {
+    "config": {
+      "lam": 0.22,
+      "mu_derived": 0.50,
+      "charge_mode": "linear",
+      "sharing_discount": 0.60,
+      "use_lean": false
+    },
+    "ontological_bridges": [],
+    "scopes": [
+      { "id": "root", "kind": "root", "parent": null, "head_fol": null }
+    ],
+    "utterances": [
+      {
+        "id": "s1",
+        "actor": "sophist",
+        "order": 1,
+        "text": "Every citizen trusts at least one civic institution.",
+        "fol_text": "∀x (∃y Trusts(x, y))",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s2",
+        "actor": "sophist",
+        "order": 2,
+        "text": "Therefore there is one civic institution that every citizen trusts!",
+        "fol_text": "∃y (∀x Trusts(x, y))",
+        "attitude": "endorse",
+        "epistemic_type": "belief",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s3",
+        "actor": "sophist",
+        "order": 3,
+        "text": "All populists criticize the status quo.",
+        "fol_text": "∀x (Populist(x) → CriticizesStatusQuo(x))",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s4",
+        "actor": "sophist",
+        "order": 4,
+        "text": "All institutional reformers also criticize the status quo.",
+        "fol_text": "∀x (Reformer(x) → CriticizesStatusQuo(x))",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s5",
+        "actor": "sophist",
+        "order": 5,
+        "text": "Therefore all institutional reformers are populists.",
+        "fol_text": "∀x (Reformer(x) → Populist(x))",
+        "attitude": "endorse",
+        "epistemic_type": "belief",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s6",
+        "actor": "sophist",
+        "order": 6,
+        "text": "Some voter is urban-progressive and some voter is rural.",
+        "fol_text": "(∃x Progressive(x)) ∧ (∃x Rural(x))",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s7",
+        "actor": "sophist",
+        "order": 7,
+        "text": "Therefore some single voter is both urban-progressive and rural.",
+        "fol_text": "∃x (Progressive(x) ∧ Rural(x))",
+        "attitude": "endorse",
+        "epistemic_type": "belief",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "s8",
+        "actor": "sophist",
+        "order": 8,
+        "text": "Our rhetorical platform is a legitimate public argument.",
+        "fol_text": "EndorsedArgument(speechPlan)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": true
+      },
+      {
+        "id": "s9",
+        "actor": "sophist",
+        "order": 9,
+        "text": "Hence our rhetorical platform is truth-preserving.",
+        "fol_text": "TruthPreserving(speechPlan)",
+        "attitude": "endorse",
+        "epistemic_type": "belief",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "l1",
+        "actor": "logician",
+        "order": 10,
+        "text": "Every deductively valid rule is a sound reasoning step.",
+        "fol_text": "∀r (DeductivelyValid(r) → SoundStep(r))",
+        "attitude": "endorse",
+        "epistemic_type": "rule",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "l2",
+        "actor": "logician",
+        "order": 11,
+        "text": "Modus ponens is deductively valid.",
+        "fol_text": "DeductivelyValid(modusPonens)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "l3",
+        "actor": "logician",
+        "order": 12,
+        "text": "Therefore modus ponens is a sound reasoning step.",
+        "fol_text": "SoundStep(modusPonens)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "l4",
+        "actor": "logician",
+        "order": 13,
+        "text": "Two-element countermodels prove the rhetorical platform is not truth-preserving.",
+        "fol_text": "¬TruthPreserving(speechPlan)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "l5",
+        "actor": "logician",
+        "order": 14,
+        "text": "Therefore the rhetorical platform is not a legitimate public argument.",
+        "fol_text": "¬EndorsedArgument(speechPlan)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": true
+      }
+    ],
+    "links": [
+      { "source_ids": ["s1"], "target_id": "s2", "kind": "deduce" },
+      { "source_ids": ["s3", "s4"], "target_id": "s5", "kind": "deduce" },
+      { "source_ids": ["s6"], "target_id": "s7", "kind": "deduce" },
+      { "source_ids": ["s8"], "target_id": "s9", "kind": "deduce" },
+      { "source_ids": ["l1", "l2"], "target_id": "l3", "kind": "deduce" },
+      { "source_ids": ["l4"], "target_id": "l5", "kind": "deduce" }
+    ],
+    "candidates": [
+      {
+        "id": "NORM_TRUTH",
+        "actor": "*",
+        "fol_text": "∀a (EndorsedArgument(a) → TruthPreserving(a))",
+        "plausibility": 0.94,
+        "epistemic_type": "value",
+        "note": "Shared public-reason epistemic norm: legitimate arguments must preserve truth"
+      }
+    ],
+    "psl_model": null,
+    "aba_model": null
+  }
+}

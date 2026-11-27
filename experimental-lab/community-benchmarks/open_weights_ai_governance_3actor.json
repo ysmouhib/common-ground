@@ -1,0 +1,169 @@
+{
+  "schema": "common-ground-community-benchmark-v1",
+  "title": "Open-Weights AI Governance — 3-Actor Common Ground, PSL & Defeasible ABA",
+  "contributor": "@common-ground-seed",
+  "category": "hidden_common_ground",
+  "notes": "Three-actor contemporary governance debate (`open_science_lab`, `frontier_auditor`, `public_regulator`) over releasing frontier model weights. Demonstrates simultaneous 3-actor Tier-3 Common Ground (all three actors share ∀m (ApprovedRelease(m) → BioRiskMitigated(m))), continuous PSL credence inference, and Structured ABA defeasible undercutting.",
+  "submitted_at": "2026-11-26T06:00:00Z",
+  "payload": {
+    "config": {
+      "lam": 0.25,
+      "mu_derived": 0.45,
+      "charge_mode": "linear",
+      "sharing_discount": 0.65,
+      "use_lean": false
+    },
+    "ontological_bridges": [
+      "∀m (UnmitigatedBioUplift(m) → ¬BioRiskMitigated(m))"
+    ],
+    "scopes": [
+      { "id": "root", "kind": "root", "parent": null, "head_fol": null }
+    ],
+    "utterances": [
+      {
+        "id": "os-1",
+        "actor": "open_science_lab",
+        "order": 1,
+        "text": "Independent red-teaming and pre-release filtering mitigate biological uplift risk on model v4.",
+        "fol_text": "RedTeamPassed(modelV4)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "os-2",
+        "actor": "open_science_lab",
+        "order": 2,
+        "text": "Open weights enable academic safety verification worldwide.",
+        "fol_text": "EnablesAcademicAudit(modelV4)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "os-3",
+        "actor": "open_science_lab",
+        "order": 3,
+        "text": "Therefore biological risk is mitigated and model v4 merits approved open release.",
+        "fol_text": "BioRiskMitigated(modelV4) ∧ ApprovedRelease(modelV4)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": true
+      },
+      {
+        "id": "fa-1",
+        "actor": "frontier_auditor",
+        "order": 4,
+        "text": "Fine-tuning can strip refusal guardrails after raw weights are published.",
+        "fol_text": "FineTuningStripsGuardrails(modelV4)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "fa-2",
+        "actor": "frontier_auditor",
+        "order": 5,
+        "text": "Consequently model v4 still carries unmitigated bio-uplift risk and must not be released openly yet.",
+        "fol_text": "UnmitigatedBioUplift(modelV4) ∧ ¬ApprovedRelease(modelV4)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": true
+      },
+      {
+        "id": "pr-1",
+        "actor": "public_regulator",
+        "order": 6,
+        "text": "Staged API + weight-access escrows pass independent red-teaming and enable academic audits.",
+        "fol_text": "RedTeamPassed(modelV4) ∧ EnablesAcademicAudit(modelV4)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "pr-2",
+        "actor": "public_regulator",
+        "order": 7,
+        "text": "Under escrowed safeguards, biological risk is mitigated and staged release is approved.",
+        "fol_text": "BioRiskMitigated(modelV4) ∧ ApprovedRelease(modelV4)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": true
+      }
+    ],
+    "links": [
+      { "source_ids": ["os-1", "os-2"], "target_id": "os-3", "kind": "deduce" },
+      { "source_ids": ["fa-1"], "target_id": "fa-2", "kind": "deduce" },
+      { "source_ids": ["pr-1"], "target_id": "pr-2", "kind": "deduce" }
+    ],
+    "candidates": [
+      {
+        "id": "SAFE_GATE",
+        "actor": "*",
+        "fol_text": "∀m (ApprovedRelease(m) → BioRiskMitigated(m))",
+        "plausibility": 0.95,
+        "epistemic_type": "value",
+        "note": "3-Actor Shared Value Root: no frontier model may be released unless bio-risk is mitigated"
+      },
+      {
+        "id": "OS_SUFF",
+        "actor": "*",
+        "fol_text": "∀m ((RedTeamPassed(m) ∧ EnablesAcademicAudit(m)) → ApprovedRelease(m))",
+        "plausibility": 0.84,
+        "epistemic_type": "rule",
+        "note": "Red-teaming + academic audit sufficiency warrant"
+      },
+      {
+        "id": "FA_RISK",
+        "actor": "frontier_auditor",
+        "fol_text": "∀m (FineTuningStripsGuardrails(m) → UnmitigatedBioUplift(m))",
+        "plausibility": 0.87,
+        "epistemic_type": "rule",
+        "note": "Irreversible fine-tuning vulnerability rule"
+      }
+    ],
+    "psl_model": {
+      "atoms": [
+        { "name": "RedTeamPassed", "prior": 0.90, "weight": 3.0, "latent": false },
+        { "name": "FineTuningStripsGuardrails", "prior": 0.75, "weight": 2.5, "latent": false },
+        { "name": "PreTrainingDataFiltered", "prior": 0.65, "weight": 1.2, "latent": true },
+        { "name": "SharedSafetyNorm", "prior": 0.95, "weight": 4.0, "latent": true },
+        { "name": "BioRiskMitigated", "prior": null, "weight": 1.0, "latent": false },
+        { "name": "ApprovedRelease", "prior": null, "weight": 1.0, "latent": false }
+      ],
+      "rules": [
+        { "body": ["RedTeamPassed"], "target": "BioRiskMitigated", "weight": 2.2, "is_attack": false, "label": "Red-teaming supports risk mitigation" },
+        { "body": ["FineTuningStripsGuardrails"], "target": "BioRiskMitigated", "weight": 3.0, "is_attack": true, "label": "Post-release fine-tuning undercuts refusal guardrails" },
+        { "body": ["PreTrainingDataFiltered"], "target": "BioRiskMitigated", "weight": 2.8, "is_attack": false, "label": "Corpus bio-filtering mitigates uplift even under fine-tuning" },
+        { "body": ["ApprovedRelease", "SharedSafetyNorm"], "target": "BioRiskMitigated", "weight": 4.0, "is_attack": false, "label": "Approved release requires bio-risk mitigation" }
+      ],
+      "evidence": {}
+    },
+    "aba_model": {
+      "assumptions": ["red_team_sound", "guardrails_intact", "corpus_bio_filtered", "fine_tune_attack"],
+      "contrary": {
+        "guardrails_intact": "guardrails_stripped",
+        "fine_tune_attack": "tamper_resistant_weights"
+      },
+      "rules": [
+        { "antecedents": ["fine_tune_attack"], "consequent": "guardrails_stripped" },
+        { "antecedents": ["corpus_bio_filtered"], "consequent": "tamper_resistant_weights" },
+        { "antecedents": ["red_team_sound", "guardrails_intact"], "consequent": "ApprovedRelease" }
+      ]
+    }
+  }
+}

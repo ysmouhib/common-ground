@@ -36,8 +36,8 @@ configured LLM endpoint), `folio` / `compare` / `report` (benchmarks and run rep
 
 ## Documentation
 
-Full documentation, the worked CO2 example with a screenshot, the research behind
-the definitions, and the recorded benchmark runs:
+Full documentation, the Common Ground Lab v3.3 workbench, the `docs/research_v3/`
+formal theory & paradigm evaluation monograph, and recorded benchmark/ablation runs:
 https://github.com/ysmouhib/common-ground
 
 ## License

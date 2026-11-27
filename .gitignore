@@ -36,6 +36,7 @@ db/migrations/*.sql
 # Build outputs
 dist/
 build/
+experimental-lab/dist-pages/
 # Test coverage and browser automation
 coverage/
 .nyc_output/

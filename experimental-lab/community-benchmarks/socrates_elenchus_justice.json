@@ -1,0 +1,124 @@
+{
+  "schema": "common-ground-community-benchmark-v1",
+  "title": "Plato's Socratic Elenchus (Republic 331c) — Reductio & Belief Revision on Justice",
+  "contributor": "@common-ground-seed",
+  "category": "ordered_coherence",
+  "notes": "Models the famous opening elenchus of Plato's Republic Book I between Cephalus and Socrates. Cephalus initially endorses 'Always return what is owed' (ReturnOwed(borrowedWeapon)), then accepts Socrates' principle that a just act never harms an innocent friend, sees the reductio contradiction when a lender loses a sound mind, and explicitly revises (`revise`) his unqualified rule. Unordered bag-of-claims analysis misdiagnoses Cephalus as incoherent (κ_unord < 1), whereas ordered SDRT + AGM coherence certifies κ_ord = 1.00 and recovers their shared normative root.",
+  "submitted_at": "2026-11-26T06:00:00Z",
+  "payload": {
+    "config": {
+      "lam": 0.25,
+      "mu_derived": 0.45,
+      "charge_mode": "linear",
+      "sharing_discount": 0.65,
+      "use_lean": false
+    },
+    "ontological_bridges": [],
+    "scopes": [
+      { "id": "root", "kind": "root", "parent": null, "head_fol": null },
+      { "id": "reductio_return", "kind": "reductio", "parent": "root", "head_fol": "JustAct(returnMadmanWeapon)" }
+    ],
+    "utterances": [
+      {
+        "id": "cep-1",
+        "actor": "cephalus",
+        "order": 1,
+        "text": "Justice is simply speaking the truth and always returning whatever one has borrowed, even a weapon.",
+        "fol_text": "JustAct(returnMadmanWeapon)",
+        "attitude": "endorse",
+        "epistemic_type": "belief",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "soc-1",
+        "actor": "socrates",
+        "order": 2,
+        "text": "Returning a weapon to a friend who has lost a sound mind gravely harms the friend and others.",
+        "fol_text": "HarmsFriend(returnMadmanWeapon)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "soc-2",
+        "actor": "socrates",
+        "order": 3,
+        "text": "Therefore returning a weapon to someone not in a sound mind is not a just act.",
+        "fol_text": "¬JustAct(returnMadmanWeapon)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": true
+      },
+      {
+        "id": "cep-2",
+        "actor": "cephalus",
+        "order": 4,
+        "text": "I agree that returning a weapon to a distraught friend causes grave harm.",
+        "fol_text": "HarmsFriend(returnMadmanWeapon)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "cep-3",
+        "actor": "cephalus",
+        "order": 5,
+        "text": "[Suppose for reductio] Suppose returning the weapon were a just act.",
+        "fol_text": "JustAct(returnMadmanWeapon)",
+        "attitude": "suppose",
+        "epistemic_type": "belief",
+        "scope": "reductio_return",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "cep-4",
+        "actor": "cephalus",
+        "order": 6,
+        "text": "[Inside reductio] Then it could not harm our friend — contradicting what we know!",
+        "fol_text": "¬HarmsFriend(returnMadmanWeapon)",
+        "attitude": "suppose",
+        "epistemic_type": "belief",
+        "scope": "reductio_return",
+        "is_derived_claim": true,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "cep-5",
+        "actor": "cephalus",
+        "order": 7,
+        "text": "I concede and revise my unqualified definition: returning that weapon is not a just act.",
+        "fol_text": "¬JustAct(returnMadmanWeapon)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": true
+      }
+    ],
+    "links": [
+      { "source_ids": ["soc-1"], "target_id": "soc-2", "kind": "deduce" },
+      { "source_ids": ["cep-1"], "target_id": "cep-5", "kind": "revise" },
+      { "source_ids": ["cep-2"], "target_id": "cep-5", "kind": "deduce" }
+    ],
+    "candidates": [
+      {
+        "id": "NO_HARM",
+        "actor": "*",
+        "fol_text": "∀a (JustAct(a) → ¬HarmsFriend(a))",
+        "plausibility": 0.94,
+        "epistemic_type": "value",
+        "note": "Shared Socratic normative axiom: no truly just action harms an innocent friend"
+      }
+    ],
+    "psl_model": null
+  }
+}

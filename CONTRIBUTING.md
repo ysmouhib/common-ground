@@ -1,59 +1,44 @@
-# Contributing
+# Contributing to Common Ground & Common Ground Lab
 
-Common Ground certifies deductions, not truth. Contributions keep that boundary:
-nothing a language model writes is ever passed to Lean without human approval,
-and no published number may be unreproducible.
+Thank you for testing, challenging, and extending **Common Ground**! This project is MIT-licensed open science dedicated to transparent, model-checked, and kernel-certified analysis of actor-attributed arguments, root axioms, ordered vs. unordered discourse coherence, and 4-tier multi-actor common ground.
 
-## Dev setup
+---
 
-- Python 3.13 for `engine/` (`pip install -r engine/requirements.txt`); the
-  engine also runs on 3.10+.
-- Node.js (LTS) for the app: `npm ci`.
-- Optional but used by CI: Lean 4.35.0 (`LEAN_BIN`), a FOLIO clone
-  (`FOLIO_DIR`), MySQL 8.0 (`DATABASE_URL`) and a Playwright browser for e2e.
-  Use MySQL 8.0, not MariaDB: `npx drizzle-kit push` fails against MariaDB 11.8
-  with a parse error on `serial AUTO_INCREMENT NOT NULL`.
+## 1. Contribute Your Own Test Case (No Coding Required)
 
-## Test commands
+The fastest way to contribute is to design or discover an interesting debate, philosophical argument, belief revision sequence, subtle fallacy, or **adversarial failure case** where formal logic, Probabilistic Soft Logic (PSL), and human intuition diverge:
 
-```bash
-# engine (full suite; the two FOLIO tests and three Lean tests skip without
-# FOLIO_DIR / LEAN_BIN and run when they are set)
-cd engine && python -m pytest
+1. **Start the local experimental website**:
+   ```bash
+   pip install -r engine/requirements.txt
+   python experimental-lab/server.py
+   ```
+   Open `http://127.0.0.1:8765`.
+2. **Build & run your test** in **1. Test Studio** (using the Smart Offline Importer, manual FOL editor, or optional BYO-LLM).
+3. **Package & validate** in **5. Share & Contribute Test**:
+   - Click **Save to Local `community-benchmarks/`** (if working in a clone) and run:
+     ```bash
+     python experimental-lab/validate_benchmarks.py
+     ```
+   - Or click **Generate Benchmark Package** → **Open Pre-Filled GitHub Submission ↗** to submit via GitHub Issues without opening a terminal!
 
-# app: unit tests, types, lint
-npm test && npm run check && npm run lint
+### What Makes a Great Community Benchmark?
+- **Hidden Deep Common Ground (Regime III)**: Two or more actors disagree sharply on a concrete policy or verdict yet rely on the *same* unstated normative principle.
+- **Incompletely Theorized / Overlapping Consensus (Regime II)**: Actors endorse the exact same surface action from incompatible or disjoint root values.
+- **Order-Sensitive Discourse**: Proofs by contradiction (`reductio`), Socratic elenchus, or explicit AGM belief revisions (`revise`) where flattening sentence order creates false inconsistency.
+- **Adversarial Failure Cases**: Arguments involving modality, gradable vagueness, irony, or higher-order quantification that expose the exact boundary of first-order logic or PSL!
 
-# end to end: build, start a server with a database and a reviewer token, then
-npm run build
-NODE_ENV=production DATABASE_URL=mysql://… REVIEWER_TOKEN=… node dist/boot.js &
-npm run e2e            # 41 checks; E2E_READ_ONLY=1 against a tokenless server: 11 more
-```
+---
 
-CI (`.github/workflows/ci.yml`) runs all of this on every pull request and
-push to `main`, including the e2e checks against the container image.
+## 2. Scientific & Security Discipline for Code Contributions
 
-## Pull request checklist
+Every code contribution must uphold [`AGENTS.md`](AGENTS.md) and [`SECURITY.md`](SECURITY.md):
 
-- [ ] `python -m pytest` in `engine/` exits 0; `npm test`, `npm run check`,
-      `npm run lint` pass; e2e passes if you touched the app.
-- [ ] If a number shown in the README changed, the change comes from an actual
-      run whose command is in the README next to the number, and the recorded
-      results under `results/` are updated in the same PR. CI fails otherwise.
-- [ ] "What has not been shown" in the README is updated if your change touches
-      a claim. Write "not run" when a command cannot run; never invent a number
-      or a citation.
-- [ ] New LLM-facing surface: schema validation, timeouts, provider outage is
-      never scored as a wrong answer, and no model output reaches Lean.
-- [ ] The plastic-bag debate still analyzes identically (`contracts/` tests).
-- [ ] No new dependency without a paragraph in the PR description arguing for it
-      in `docs/PLAN.md` first.
-- [ ] Conventional commit messages: `type(scope): description`
-      (e.g. `feat(engine): …`, `docs(plan): …`, `test(engine): …`).
-
-## Where work is planned
-
-`docs/PLAN.md` is the task queue of record; `AGENTS.md` is the operating rules
-(escalation, Definition of Done, scope fences). Pick a task from the queue,
-keep to it, and record out-of-scope problems in `docs/BACKLOG.md` instead of
-fixing them in the same PR.
+1. **Certify Deductions, Never Empirical Truth**: Never label an unverified empirical statement as "True in the world"—report conditional entailment (`Premises ⊢ Conclusion`), explicit finite countermodels (`model.py`), or Lean 4 kernel certificates (`lean.py`).
+2. **Preserve the `fol.py` Trust Boundary**: No text from a visitor, dataset, or language model may ever bypass `fol.parse` or reach Lean directly (`lean.assert_generated`).
+3. **Zero Silent Fallbacks**: Never report a budget-truncated search as optimal, and never score a network/provider outage as a reasoning error.
+4. **Run Verification Before Opening a PR**:
+   ```bash
+   cd engine && python -m pytest -q
+   cd .. && python experimental-lab/validate_benchmarks.py
+   ```

@@ -1,0 +1,469 @@
+{
+  "suite_version": "0.3.3-ablation",
+  "total_scenarios": 11,
+  "lean_435_active": true,
+  "abduction_objective_ablation": {
+    "eligible_consistent_actors_with_candidates": 17,
+    "v2_flat_mean_delta": 0.0562,
+    "v3_linear_mdl_mean_delta": 0.4976,
+    "v3_log_mdl_mean_delta": 0.4976,
+    "v2_flat_abstentions": "17/17",
+    "v3_linear_abstentions": "0/17",
+    "v3_log_abstentions": "0/17",
+    "lean_kernel_certified_actors": "16/17"
+  },
+  "ontological_bridge_ablation": [
+    {
+      "case_id": "preset:swiss-co2-2021",
+      "bridges_count": 1,
+      "with_bridges": {
+        "tier1_clashes": 2,
+        "tier3_shared_value_roots": 1,
+        "primary_regime": "III_EMPIRICAL_DISPUTE_UNDER_SHARED_VALUES"
+      },
+      "without_bridges": {
+        "tier1_clashes": 1,
+        "tier3_shared_value_roots": 0,
+        "primary_regime": "IV_FUNDAMENTAL_AXIOMATIC_OR_VALUE_DIVERGENCE"
+      }
+    },
+    {
+      "case_id": "preset:swiss-co2-full-golden",
+      "bridges_count": 1,
+      "with_bridges": {
+        "tier1_clashes": 1,
+        "tier3_shared_value_roots": 0,
+        "primary_regime": "COMPLEMENTARY_NON_CONFLICTING_FOCUS"
+      },
+      "without_bridges": {
+        "tier1_clashes": 0,
+        "tier3_shared_value_roots": 0,
+        "primary_regime": "COMPLEMENTARY_NON_CONFLICTING_FOCUS"
+      }
+    },
+    {
+      "case_id": "preset:converse-paraconsistent-voter",
+      "bridges_count": 1,
+      "with_bridges": {
+        "tier1_clashes": 0,
+        "tier3_shared_value_roots": 1,
+        "primary_regime": "I_DEEP_CONSENSUS"
+      },
+      "without_bridges": {
+        "tier1_clashes": 0,
+        "tier3_shared_value_roots": 1,
+        "primary_regime": "I_DEEP_CONSENSUS"
+      }
+    },
+    {
+      "case_id": "community:example_nuclear_vs_solar",
+      "bridges_count": 1,
+      "with_bridges": {
+        "tier1_clashes": 2,
+        "tier3_shared_value_roots": 1,
+        "primary_regime": "III_EMPIRICAL_DISPUTE_UNDER_SHARED_VALUES"
+      },
+      "without_bridges": {
+        "tier1_clashes": 1,
+        "tier3_shared_value_roots": 0,
+        "primary_regime": "IV_FUNDAMENTAL_AXIOMATIC_OR_VALUE_DIVERGENCE"
+      }
+    },
+    {
+      "case_id": "community:open_weights_ai_governance_3actor",
+      "bridges_count": 1,
+      "with_bridges": {
+        "tier1_clashes": 4,
+        "tier3_shared_value_roots": 1,
+        "primary_regime": "III_EMPIRICAL_DISPUTE_UNDER_SHARED_VALUES"
+      },
+      "without_bridges": {
+        "tier1_clashes": 2,
+        "tier3_shared_value_roots": 0,
+        "primary_regime": "IV_FUNDAMENTAL_AXIOMATIC_OR_VALUE_DIVERGENCE"
+      }
+    }
+  ],
+  "discourse_order_separations": [
+    {
+      "case_id": "preset:swiss-co2-2021",
+      "actor": "yes_camp",
+      "kappa_unordered": 1.0,
+      "kappa_ordered": 1.0,
+      "revisions": 0,
+      "reductios": 0
+    },
+    {
+      "case_id": "preset:ordered-reductio-and-revision",
+      "actor": "analyst",
+      "kappa_unordered": 0.7143,
+      "kappa_ordered": 1.0,
+      "revisions": 1,
+      "reductios": 1
+    },
+    {
+      "case_id": "preset:deduction-fallacy-clinic",
+      "actor": "speaker",
+      "kappa_unordered": 1.0,
+      "kappa_ordered": 1.0,
+      "revisions": 0,
+      "reductios": 0
+    },
+    {
+      "case_id": "community:socrates_elenchus_justice",
+      "actor": "cephalus",
+      "kappa_unordered": 0.5,
+      "kappa_ordered": 1.0,
+      "revisions": 1,
+      "reductios": 1
+    }
+  ],
+  "deduction_link_and_fallacy_summary": {
+    "totals": {
+      "valid": 2,
+      "valid_lean_kernel": 2,
+      "enthymematic": 23,
+      "fallacious": 3,
+      "circular": 2,
+      "other": 0
+    },
+    "fallacies_by_kind": {
+      "quantified_affirming_the_consequent": 1,
+      "quantifier_shift_forall_exists_to_exists_forall": 1,
+      "undistributed_middle": 1
+    }
+  },
+  "scenarios": [
+    {
+      "case_id": "preset:swiss-co2-2021",
+      "title": "Swiss CO2 Referendum (2021) — Hidden Fairness Common Ground",
+      "actors": ["yes_camp", "no_camp"],
+      "primary_regime": "III_EMPIRICAL_DISPUTE_UNDER_SHARED_VALUES",
+      "runtime_ms": 34676.09,
+      "psl_continuous_coherence": 0.9815,
+      "aba_grounded_conclusions_count": 8,
+      "actor_metrics": {
+        "yes_camp": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": true,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.3333,
+          "v3_log_delta": 0.3333,
+          "badge": "SUFFICIENT (kernel-checked)"
+        },
+        "no_camp": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.5,
+          "v3_log_delta": 0.5,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "preset:swiss-co2-full-golden",
+      "title": "Swiss CO2 Golden Corpus (13 Claims, AUDIT-3 Benchmark)",
+      "actors": ["yes", "no"],
+      "primary_regime": "COMPLEMENTARY_NON_CONFLICTING_FOCUS",
+      "runtime_ms": 95272.85,
+      "psl_continuous_coherence": 1.0,
+      "aba_grounded_conclusions_count": 14,
+      "actor_metrics": {
+        "yes": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.7143,
+          "v3_log_delta": 0.7143,
+          "badge": "SUFFICIENT (kernel-checked)"
+        },
+        "no": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.8333,
+          "v3_log_delta": 0.8333,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "preset:sunstein-overlapping-consensus",
+      "title": "Clean Grid Act — Overlapping Consensus (Regime II)",
+      "actors": ["eco_progressive", "energy_nationalist"],
+      "primary_regime": "II_OVERLAPPING_INCOMPLETELY_THEORIZED_AGREEMENT",
+      "runtime_ms": 18111.07,
+      "psl_continuous_coherence": 1.0,
+      "aba_grounded_conclusions_count": 6,
+      "actor_metrics": {
+        "eco_progressive": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.5,
+          "v3_log_delta": 0.5,
+          "badge": "SUFFICIENT (kernel-checked)"
+        },
+        "energy_nationalist": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.5,
+          "v3_log_delta": 0.5,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "preset:ordered-reductio-and-revision",
+      "title": "Ordered vs. Unordered Discourse — Reductio & Belief Revision",
+      "actors": ["analyst"],
+      "primary_regime": "SINGLE_ACTOR",
+      "runtime_ms": 11448.8,
+      "psl_continuous_coherence": 0.9801,
+      "aba_grounded_conclusions_count": 8,
+      "actor_metrics": {
+        "analyst": {
+          "kappa_unordered": 0.7143,
+          "kappa_ordered": 1.0,
+          "order_matters": true,
+          "belnap_both_count": 0,
+          "v2_delta": 0.2,
+          "v3_linear_delta": 0.4,
+          "v3_log_delta": 0.4,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "preset:converse-paraconsistent-voter",
+      "title": "Converse Voter Paradox — Belnap 4-Valued Non-Explosion",
+      "actors": ["citizen_a", "conservationist_b"],
+      "primary_regime": "I_DEEP_CONSENSUS",
+      "runtime_ms": 11729.38,
+      "psl_continuous_coherence": 0.9102,
+      "aba_grounded_conclusions_count": 11,
+      "actor_metrics": {
+        "citizen_a": {
+          "kappa_unordered": 0.75,
+          "kappa_ordered": 0.75,
+          "order_matters": false,
+          "belnap_both_count": 3,
+          "v2_delta": null,
+          "v3_linear_delta": null,
+          "v3_log_delta": null,
+          "badge": "paraconsistent_fallback"
+        },
+        "conservationist_b": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.0,
+          "v3_log_delta": 0.0,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "preset:deduction-fallacy-clinic",
+      "title": "Deduction & Enthymeme Clinic — 5-Way Link Diagnostics",
+      "actors": ["speaker"],
+      "primary_regime": "SINGLE_ACTOR",
+      "runtime_ms": 24922.68,
+      "psl_continuous_coherence": 1.0,
+      "aba_grounded_conclusions_count": 9,
+      "actor_metrics": {
+        "speaker": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": true,
+          "belnap_both_count": 0,
+          "v2_delta": 0.2222,
+          "v3_linear_delta": 0.3333,
+          "v3_log_delta": 0.3333,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "community:adversarial_sorites_and_modality",
+      "title": "Adversarial Boundary Case — Gradable Thresholds (Sorites) vs. Continuous PSL",
+      "actors": ["commuter", "policy_designer"],
+      "primary_regime": "COMPLEMENTARY_NON_CONFLICTING_FOCUS",
+      "runtime_ms": 10261.48,
+      "psl_continuous_coherence": 0.738,
+      "aba_grounded_conclusions_count": 9,
+      "actor_metrics": {
+        "commuter": {
+          "kappa_unordered": 0.75,
+          "kappa_ordered": 0.75,
+          "order_matters": false,
+          "belnap_both_count": 4,
+          "v2_delta": null,
+          "v3_linear_delta": null,
+          "v3_log_delta": null,
+          "badge": "paraconsistent_fallback"
+        },
+        "policy_designer": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.0,
+          "v3_log_delta": 0.0,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "community:example_nuclear_vs_solar",
+      "title": "Nuclear Baseload vs. Distributed Solar — Shared Grid-Reliability Root",
+      "actors": ["baseload_advocate", "storage_skeptic"],
+      "primary_regime": "III_EMPIRICAL_DISPUTE_UNDER_SHARED_VALUES",
+      "runtime_ms": 24052.2,
+      "psl_continuous_coherence": 0.9614,
+      "aba_grounded_conclusions_count": 6,
+      "actor_metrics": {
+        "baseload_advocate": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.6667,
+          "v3_log_delta": 0.6667,
+          "badge": "SUFFICIENT (kernel-checked)"
+        },
+        "storage_skeptic": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.5,
+          "v3_log_delta": 0.5,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "community:open_weights_ai_governance_3actor",
+      "title": "Open-Weights AI Governance — 3-Actor Common Ground, PSL & Defeasible ABA",
+      "actors": ["open_science_lab", "frontier_auditor", "public_regulator"],
+      "primary_regime": "III_EMPIRICAL_DISPUTE_UNDER_SHARED_VALUES",
+      "runtime_ms": 53300.49,
+      "psl_continuous_coherence": 0.9318,
+      "aba_grounded_conclusions_count": 5,
+      "actor_metrics": {
+        "open_science_lab": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.3333,
+          "v3_log_delta": 0.3333,
+          "badge": "SUFFICIENT (kernel-checked)"
+        },
+        "frontier_auditor": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.5,
+          "v3_log_delta": 0.5,
+          "badge": "SUFFICIENT (kernel-checked)"
+        },
+        "public_regulator": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.5,
+          "v3_log_delta": 0.5,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "community:quantifier_and_syllogism_clinic",
+      "title": "Quantifier-Shift & Syllogistic Fallacy Clinic — Countermodels vs. Soundness",
+      "actors": ["sophist", "logician"],
+      "primary_regime": "III_EMPIRICAL_DISPUTE_UNDER_SHARED_VALUES",
+      "runtime_ms": 107408.78,
+      "psl_continuous_coherence": 1.0,
+      "aba_grounded_conclusions_count": 17,
+      "actor_metrics": {
+        "sophist": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.3333,
+          "v3_linear_delta": 0.4444,
+          "v3_log_delta": 0.4444,
+          "badge": "SOLVER-CHECKED"
+        },
+        "logician": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.2,
+          "v3_linear_delta": 0.4,
+          "v3_log_delta": 0.4,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    },
+    {
+      "case_id": "community:socrates_elenchus_justice",
+      "title": "Plato's Socratic Elenchus (Republic 331c) — Reductio & Belief Revision on Justice",
+      "actors": ["cephalus", "socrates"],
+      "primary_regime": "I_DEEP_CONSENSUS",
+      "runtime_ms": 22601.61,
+      "psl_continuous_coherence": 0.9858,
+      "aba_grounded_conclusions_count": 6,
+      "actor_metrics": {
+        "cephalus": {
+          "kappa_unordered": 0.5,
+          "kappa_ordered": 1.0,
+          "order_matters": true,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.5,
+          "v3_log_delta": 0.5,
+          "badge": "SUFFICIENT (kernel-checked)"
+        },
+        "socrates": {
+          "kappa_unordered": 1.0,
+          "kappa_ordered": 1.0,
+          "order_matters": false,
+          "belnap_both_count": 0,
+          "v2_delta": 0.0,
+          "v3_linear_delta": 0.5,
+          "v3_log_delta": 0.5,
+          "badge": "SUFFICIENT (kernel-checked)"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "common-ground-community-benchmark-v1",
+  "title": "Nuclear Baseload vs. Distributed Solar — Shared Grid-Reliability Root",
+  "contributor": "@common-ground-seed",
+  "category": "hidden_common_ground",
+  "notes": "Demonstrates Regime III (Empirical Dispute under Shared Normative Root): both grid engineers clash over Prioritize(nuclear) vs. ¬Prioritize(nuclear), yet jointly rely on the unstated normative root ∀p (PreventsBlackouts(p) → WorthPrioritizing(p)).",
+  "submitted_at": "2026-11-26T00:00:00Z",
+  "payload": {
+    "config": {
+      "lam": 0.25,
+      "mu_derived": 0.45,
+      "charge_mode": "linear",
+      "sharing_discount": 0.65,
+      "use_lean": false
+    },
+    "ontological_bridges": [
+      "∀p (IntermittentWithoutStorage(p) → ¬PreventsBlackouts(p))"
+    ],
+    "scopes": [
+      { "id": "root", "kind": "root", "parent": null, "head_fol": null }
+    ],
+    "utterances": [
+      {
+        "id": "nuc-1",
+        "actor": "baseload_advocate",
+        "order": 1,
+        "text": "Modern nuclear reactors deliver 24/7 weather-independent firm power.",
+        "fol_text": "FirmPower24x7(gridPlan)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "nuc-2",
+        "actor": "baseload_advocate",
+        "order": 2,
+        "text": "Therefore the grid plan prevents winter blackouts.",
+        "fol_text": "PreventsBlackouts(gridPlan)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "nuc-3",
+        "actor": "baseload_advocate",
+        "order": 3,
+        "text": "Consequently parliament should prioritize this grid plan.",
+        "fol_text": "WorthPrioritizing(gridPlan)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": true
+      },
+      {
+        "id": "sol-1",
+        "actor": "storage_skeptic",
+        "order": 4,
+        "text": "Without multi-day seasonal storage, the current plan remains intermittent in winter.",
+        "fol_text": "IntermittentWithoutStorage(gridPlan)",
+        "attitude": "endorse",
+        "epistemic_type": "empirical",
+        "scope": "root",
+        "is_derived_claim": false,
+        "is_focal_conclusion": false
+      },
+      {
+        "id": "sol-2",
+        "actor": "storage_skeptic",
+        "order": 5,
+        "text": "Therefore parliament must not prioritize this grid plan as written.",
+        "fol_text": "¬WorthPrioritizing(gridPlan)",
+        "attitude": "endorse",
+        "epistemic_type": "value",
+        "scope": "root",
+        "is_derived_claim": true,
+        "is_focal_conclusion": true
+      }
+    ],
+    "links": [
+      { "source_ids": ["nuc-1"], "target_id": "nuc-2", "kind": "deduce" },
+      { "source_ids": ["nuc-2"], "target_id": "nuc-3", "kind": "deduce" },
+      { "source_ids": ["sol-1"], "target_id": "sol-2", "kind": "deduce" }
+    ],
+    "candidates": [
+      {
+        "id": "SHARED_REL",
+        "actor": "*",
+        "fol_text": "∀p (WorthPrioritizing(p) ↔ PreventsBlackouts(p))",
+        "plausibility": 0.92,
+        "epistemic_type": "value",
+        "note": "Shared normative criterion: preventing blackouts is the decisive test for grid priority"
+      },
+      {
+        "id": "NUC_FIRM",
+        "actor": "baseload_advocate",
+        "fol_text": "∀p (FirmPower24x7(p) → PreventsBlackouts(p))",
+        "plausibility": 0.88,
+        "epistemic_type": "rule",
+        "note": "24/7 firm power prevents blackouts"
+      }
+    ],
+    "psl_model": null
+  }
+}
