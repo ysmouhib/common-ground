@@ -19,12 +19,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      pages_enabled: ${{ steps.pages_cfg.outcome == 'success' }}
     env:
       LEAN_VERSION: 4.35.0
       LEAN_ZIP_SHA256: c8531faaa4a93d5a4dae0c742cbc1bd42a2993594d02f93a9d629ebf299fb2c8
@@ -40,11 +39,27 @@ jobs:
           echo "${LEAN_ZIP_SHA256}  lean.zip" | sha256sum -c -
           unzip -q lean.zip -d "$RUNNER_TEMP"
           echo "LEAN_BIN=$RUNNER_TEMP/lean-${LEAN_VERSION}-linux/bin/lean" >> "$GITHUB_ENV"
-      - name: Build static Common Ground Lab bundle with Lean 4.35.0 certificates
+      - name: Build static Common Ground Lab v3.3 bundle with Lean 4.35.0 certificates
         run: python experimental-lab/build_static_site.py --out experimental-lab/dist-pages
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+      - id: pages_cfg
+        continue-on-error: true
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - if: steps.pages_cfg.outcome == 'success'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: experimental-lab/dist-pages
+      - if: steps.pages_cfg.outcome != 'success'
+        run: |
+          echo "::notice::Static bundle built cleanly! To publish live, set Settings -> Pages -> Source to 'GitHub Actions' and re-run deploy-lab-pages."
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages_enabled == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

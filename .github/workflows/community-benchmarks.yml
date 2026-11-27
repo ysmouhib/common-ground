@@ -16,6 +16,7 @@ on:
       - "experimental-lab/**"
       - "proofs/v3/**"
       - ".github/workflows/community-benchmarks.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -40,7 +41,8 @@ jobs:
           unzip -q lean.zip -d "$RUNNER_TEMP"
           echo "LEAN_BIN=$RUNNER_TEMP/lean-${LEAN_VERSION}-linux/bin/lean" >> "$GITHUB_ENV"
       - name: Verify Lean 4.35.0 v3 epistemic proofs
-        run: "$LEAN_BIN" proofs/v3/EpistemicAbduction.lean
+        run: |
+          "$LEAN_BIN" proofs/v3/EpistemicAbduction.lean
       - name: Run Common Ground v3 property, research & web API unit tests
         working-directory: engine
         run: python -m pytest tests/test_v3_properties.py tests/test_v3_research.py tests/test_v3_lab_api.py -v
