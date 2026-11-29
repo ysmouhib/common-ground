@@ -32,7 +32,7 @@ The fastest way to contribute is to design or discover an interesting debate, ph
 
 ## 2. Scientific & Security Discipline for Code Contributions
 
-Every code contribution must uphold [`AGENTS.md`](AGENTS.md) and [`SECURITY.md`](SECURITY.md):
+Every code contribution must uphold [`SECURITY.md`](SECURITY.md) and the following rules:
 
 1. **Certify Deductions, Never Empirical Truth**: Never label an unverified empirical statement as "True in the world"—report conditional entailment (`Premises ⊢ Conclusion`), explicit finite countermodels (`model.py`), or Lean 4 kernel certificates (`lean.py`).
 2. **Preserve the `fol.py` Trust Boundary**: No text from a visitor, dataset, or language model may ever bypass `fol.parse` or reach Lean directly (`lean.assert_generated`).

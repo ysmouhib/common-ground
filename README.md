@@ -6,6 +6,9 @@
 [![python](https://img.shields.io/badge/python-%3E%3D3.10-blue.svg)](engine/pyproject.toml)
 [![node](https://img.shields.io/badge/node-22-green.svg)](.github/workflows/ci.yml)
 
+> [!NOTE]
+> **Research Prototype (Draft):** Common Ground is an exploratory formal-logic and argument-analysis prototype combining independent logical/evaluation design with AI-assisted software implementation. It investigates where first-order model checking and Lean 4 kernel proofs can audit natural-language arguments without conflating conditional entailment with empirical truth.
+
 Does a conclusion follow from the premises someone gave for it? And when two
 positions disagree, where exactly, and what could both still hold?
 
@@ -49,10 +52,8 @@ and `REVIEWER_TOKEN`, `npx drizzle-kit push --force`, `npm run dev`.
 
 A live language-model run needs an endpoint you configure — the exact commands
 are under "What has not been shown" below. The paste-your-own-debate flow is in
-the web app (Phase 6 of [`docs/PLAN.md`](docs/PLAN.md)); the engine CLI above works
-without it.
-in a few minutes; the 10-minute acceptance test for the full release is
-CG9-11 in the plan (not run here).
+the web app (see [`docs/PLAN.md`](docs/PLAN.md)); the engine CLI above works
+standalone without it in a few minutes.
 
 ## What you can do with it today
 

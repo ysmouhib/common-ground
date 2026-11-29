@@ -59,3 +59,5 @@ venv/
 *.egg-info/
 # The FOLIO dataset is fetched on demand and never committed (CC BY-SA 4.0, see README)
 data/
+AGENTS.md
+CLAUDE.md
